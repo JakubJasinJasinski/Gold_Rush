@@ -1,125 +1,25 @@
 package edu.io;
 
-    public class Main {
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Gold Rush");
 
-        // Klasa Token
-        static class Token {
-            private String name;
-            private String symbol;
+        Board board = new Board();
+        Token gold = new Token("💰︎");
+        Token player = new Token("웃");
 
-            public Token(String name, String symbol) {
-                this.name = name;
-                this.symbol = symbol;
-            }
+        board.placeToken(3, 2, player);
+        board.placeToken(4, 5, gold);
 
-            public String getName() {
-                return name;
-            }
+        System.out.println("Board:");
+        board.display();
 
-            public String getSymbol() {
-                return symbol;
-            }
-        }
+        System.out.println("\nChecking field:");
+        Token found = board.peekToken(3, 2);
+        System.out.println("Found: " + found.label);
 
-        // Klasa Board
-        static class Board {
-            private Token[][] board;
-            private int size;
-
-            public Board(int size) {
-                this.size = size;
-                board = new Token[size][size];
-            }
-
-            // Czyszczenie planszy
-            public void clean() {
-                for (int i = 0; i < size; i++) {
-                    for (int j = 0; j < size; j++) {
-                        board[i][j] = null;
-                    }
-                }
-            }
-
-            // Umieszczanie żetonu
-            public boolean placeToken(Token token, int row, int col) {
-                if (row < 0 || row >= size ||
-                        col < 0 || col >= size) {
-                    return false;
-                }
-
-                if (board[row][col] != null) {
-                    return false;
-                }
-
-                board[row][col] = token;
-                return true;
-            }
-
-            // Sprawdzanie zawartości pola
-            public Token peekToken(int row, int col) {
-                if (row < 0 || row >= size ||
-                        col < 0 || col >= size) {
-                    return null;
-                }
-
-                return board[row][col];
-            }
-
-            // Wyświetlanie planszy
-            public void display() {
-                for (int i = 0; i < size; i++) {
-                    for (int j = 0; j < size; j++) {
-
-                        if (board[i][j] == null) {
-                            System.out.print("\u30FB ");
-                        } else {
-                            System.out.print(
-                                    board[i][j].getSymbol() + " "
-                            );
-                        }
-                    }
-
-                    System.out.println();
-                }
-            }
-        }
-
-        public static void main(String[] args) {
-            System.out.println("Gold Rush");
-
-            System.setOut(new java.io.PrintStream(
-                    System.out, true, java.nio.charset.StandardCharsets.UTF_8));
-
-            Board board = new Board(8);
-
-            // Tworzenie żetonu złota i pionka gracza
-            Token gold = new Token("Gold", "\uD83D\uDCB0");
-            Token player = new Token("Player", "\uC6C3");
-
-            // Umieszczanie żetonów
-            board.placeToken(player, 3, 2);
-            board.placeToken(gold, 4, 5);
-
-            // Wyświetlanie planszy
-            System.out.println("Board:");
-            board.display();
-
-            // Test peekToken()
-            System.out.println("\nChecking field:");
-
-            Token found = board.peekToken(3, 2);
-
-            if (found != null) {
-                System.out.println("Found: " + found.getName());
-            } else {
-                System.out.println("Empty square");
-            }
-
-            /** Test clean()
-            System.out.println("\nCleaning board:");
-            board.clean();
-            board.display(); **/
-        }
+        System.out.println("\nCleaning board:");
+        board.clean();
+        board.display();
     }
-
-
+}
