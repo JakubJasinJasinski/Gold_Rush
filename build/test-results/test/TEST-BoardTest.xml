@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="BoardTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-21T19:44:35.456Z" hostname="DEVILLISE" time="0.023">
+  <properties/>
+  <testcase name="display_method_exists()" classname="BoardTest" time="0.011"/>
+  <testcase name="can_place_token()" classname="BoardTest" time="0.003"/>
+  <testcase name="clean_method_works()" classname="BoardTest" time="0.001"/>
+  <testcase name="new_board_is_clean()" classname="BoardTest" time="0.0"/>
+  <testcase name="placeForPlayer_returns_random_position()" classname="BoardTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

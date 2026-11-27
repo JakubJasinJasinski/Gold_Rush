@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="PlayerTokenTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-21T19:44:35.485Z" hostname="DEVILLISE" time="0.005">
+  <properties/>
+  <testcase name="after_move_prev_square_is_empty()" classname="PlayerTokenTest" time="0.001"/>
+  <testcase name="stay_inside_throws_when_go_too_far_up()" classname="PlayerTokenTest" time="0.001"/>
+  <testcase name="move_moves_token()" classname="PlayerTokenTest" time="0.001"/>
+  <testcase name="stay_inside_throws_when_go_too_far_down()" classname="PlayerTokenTest" time="0.0"/>
+  <testcase name="stay_inside_and_throws_when_go_too_far_right()" classname="PlayerTokenTest" time="0.0"/>
+  <testcase name="new_PlayerToken_is_placed_on_the_board()" classname="PlayerTokenTest" time="0.0"/>
+  <testcase name="stay_inside_and_throws_when_go_too_far_left()" classname="PlayerTokenTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
